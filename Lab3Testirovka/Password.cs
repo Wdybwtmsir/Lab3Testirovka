@@ -1,12 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Lab3Testirovka
 {
-public class Password
+    public class Password
     {
         private string _password;
 
@@ -29,7 +26,38 @@ public class Password
 
         public static string GenerateValidPassword()
         {
-            return "a1b2cd";
+            var random = new Random();
+            int length = random.Next(6, 11);
+
+            StringBuilder password = new StringBuilder();
+            int digitCount = 0;
+
+            for (int i = 0; i < length; i++)
+            {
+                
+                if (length - i == 2 - digitCount) 
+                {
+                    char digit = (char)random.Next('0', '9' + 1);
+                    password.Append(digit);
+                    digitCount++;
+                }
+                else
+                {      
+                    bool addDigit = random.Next(0, 2) == 0; 
+                    if (addDigit)
+                    {
+                        char digit = (char)random.Next('0', '9' + 1);
+                        password.Append(digit);
+                        digitCount++;
+                    }
+                    else
+                    { 
+                        char letter = (char)random.Next('a', 'z' + 1);
+                        password.Append(letter);
+                    }
+                }
+            }   
+            return password.ToString();
         }
     }
 }

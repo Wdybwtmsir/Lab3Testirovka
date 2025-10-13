@@ -1,4 +1,6 @@
-﻿namespace Lab3Testirovka
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace Lab3Testirovka
 {
     [TestClass]
     public class PasswordTests
@@ -10,9 +12,11 @@
         ///</summary>
         public void RightPassword()
         {
-            Password p = new Password("abc123");
-            Assert.IsTrue(p.IsValid());
+            string generatedValidPassword = Password.GenerateValidPassword();
+            Password p = new Password(generatedValidPassword);
+            Assert.IsTrue(p.IsValid(), $"Сгенерированный пароль {generatedValidPassword} должен быть валидным");
         }
+
         ///<summary>
         ///Негативный тест
         ///Пароль неверный слишком короткий
@@ -23,6 +27,7 @@
             Password p = new Password("a1b2");
             Assert.IsFalse(p.IsValid());
         }
+
         ///<summary>
         ///Негативный тест
         ///Пароль неверный слишком длинный
@@ -33,6 +38,7 @@
             Password p = new Password("abcdefghijk1");
             Assert.IsFalse(p.IsValid());
         }
+
         ///<summary>
         ///Негативный тест
         ///Пароль неверный не имеет достаточно цифр
